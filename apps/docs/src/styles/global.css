@@ -1,0 +1,500 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/shadcn.css";
+@import "fumadocs-ui/css/preset.css";
+@import "fumadocs-openapi/css/preset.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./typeset.css";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource/ibm-plex-mono";
+@import "tw-shimmer";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --fd-banner-height: 3rem;
+  --code-surface: color-mix(in oklab, var(--foreground) 4%, var(--background));
+}
+
+@layer components {
+  .typeset-docs {
+    --typeset-size: 0.875rem;
+    --typeset-leading: 1.7;
+    --typeset-flow: 1.4286em;
+  }
+
+  .typeset-blog {
+    --typeset-size: 0.9375rem;
+    --typeset-leading: 1.75;
+    --typeset-flow: 1.3333em;
+  }
+
+  .typeset-chat {
+    --typeset-size: 0.875rem;
+    --typeset-leading: 1.6;
+    --typeset-flow: 0.9286em;
+  }
+
+  .typeset-chat a {
+    color: var(--color-primary, currentColor);
+    font-weight: inherit;
+    text-underline-offset: 2px;
+  }
+
+  .typeset-chat h1 {
+    font-size: 1.25em;
+    line-height: 1.4;
+  }
+
+  .typeset-chat h2 {
+    font-size: 1.125em;
+  }
+
+  .typeset-chat :is(h3, h4) {
+    font-size: 1em;
+  }
+
+  .typeset-docs :is(h1, h2, h3, h4, h5, h6) a {
+    text-decoration: none;
+    font-weight: inherit;
+  }
+
+  .typeset-docs a {
+    font-weight: inherit;
+    text-underline-offset: 2px;
+  }
+
+  .typeset-docs h2 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    margin-block-start: 2.5rem;
+  }
+
+  .typeset-docs h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    margin-block-start: 2rem;
+  }
+
+  .typeset-docs h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-block-start: 1.5rem;
+  }
+
+  .typeset-docs h2 + * {
+    margin-block-start: 1rem;
+  }
+
+  .typeset-docs h3 + * {
+    margin-block-start: 0.75rem;
+  }
+
+  .typeset-docs h4 + * {
+    margin-block-start: 0.5rem;
+  }
+
+  .typeset-docs :is(ul, ol) {
+    margin-block: 1rem;
+  }
+
+  .typeset-docs li {
+    margin-block: 0.25rem;
+  }
+
+  .typeset-docs :not(pre) > code {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.15rem 0.4rem;
+    border: none;
+    border-radius: 0.5rem;
+    background: var(--muted);
+  }
+
+  .typeset-docs pre {
+    margin-block: 1.25rem;
+    border-radius: 0.75rem;
+  }
+
+  .typeset-docs blockquote {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--muted-foreground);
+    margin-block: 1.25rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--border);
+  }
+
+  .typeset-docs hr {
+    margin-block: 2rem;
+    border-color: var(--border);
+  }
+
+  .typeset-docs img {
+    margin-inline: auto;
+    border-radius: 0.75rem;
+  }
+
+  .typeset-docs table {
+    margin-block: 0;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--muted);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .typeset-docs thead {
+    background: transparent;
+  }
+
+  .typeset-docs :is(th, td) {
+    padding: 0.5rem 0.75rem;
+    border: none;
+  }
+
+  .typeset-docs th {
+    text-align: start;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+
+  .typeset-docs td {
+    vertical-align: top;
+  }
+
+  .typeset-docs tr {
+    border: none;
+  }
+
+  .typeset-docs tbody tr {
+    background: var(--background);
+  }
+
+  .typeset-docs tbody tr:first-child td:first-child {
+    border-start-start-radius: 0.5rem;
+  }
+
+  .typeset-docs tbody tr:first-child td:last-child {
+    border-start-end-radius: 0.5rem;
+  }
+
+  .typeset-docs tbody tr:last-child td:first-child {
+    border-end-start-radius: 0.5rem;
+  }
+
+  .typeset-docs tbody tr:last-child td:last-child {
+    border-end-end-radius: 0.5rem;
+  }
+
+  .typeset-docs table code {
+    font-size: 0.75rem;
+    padding: 0.0625rem 0.25rem;
+  }
+
+  .typeset-docs figure.shiki figcaption {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+}
+
+.typeset-docs figure.shiki {
+  margin-block: 1.25rem;
+  border: none;
+  border-radius: 0.75rem;
+  box-shadow: none;
+  background: var(--code-surface);
+  overflow: hidden;
+}
+
+.typeset-docs figure.shiki > div:first-child:has(figcaption) {
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-bottom: none;
+  background: transparent;
+}
+
+.typeset-docs figure.shiki > div[role="region"] {
+  padding-block: 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  background: transparent;
+}
+
+.typeset-docs figure.shiki pre {
+  --padding-left: 0.875rem;
+  --padding-right: 0.875rem;
+  margin-block: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+/*
+ * WebKit zooms the viewport when a field smaller than 16px takes focus, and
+ * every iOS browser is WebKit. Unlayered, so it beats the text-sm a field
+ * carries for the desktop scale.
+ */
+@media (pointer: coarse) and (width < 48rem) {
+  :is(input, textarea, select):not([type="checkbox"], [type="radio"]) {
+    font-size: 1rem;
+  }
+}
+
+html > body[data-scroll-locked] {
+  /* biome-ignore lint/complexity/noImportantStyles: beats react-remove-scroll inline styles */
+  margin-right: 0 !important;
+  /* biome-ignore lint/complexity/noImportantStyles: beats react-remove-scroll inline styles */
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+@media (width >= 48rem) {
+  body {
+    padding-inline-end: var(--ask-ai-panel-width, 0px);
+    transition: padding-inline-end 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+html[data-ask-ai-resizing] body {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: "Inter Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  @keyframes collapsible-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+  }
+  @keyframes collapsible-up {
+    from {
+      height: var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto));
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-optical-sizing: auto;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+#nd-sidebar {
+  background: transparent;
+  border-inline-end: none;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):not([data-sidebar-control]) {
+  padding-block: 0.375rem;
+  padding-inline-end: 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):not([data-sidebar-control]):hover {
+  color: color-mix(in oklab, var(--foreground) 90%, transparent);
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  color: var(--foreground);
+  font-weight: 500;
+  background: color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.dark :is(#nd-sidebar, #nd-sidebar-mobile) :is(a, button):not([data-sidebar-control]):hover {
+  background: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+.dark :is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"] {
+  background: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) a[data-active="true"]::before {
+  display: none;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) p.inline-flex {
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) p.inline-flex:first-child {
+  margin-top: 0.25rem;
+}
+
+:is(#nd-sidebar, #nd-sidebar-mobile) svg {
+  width: 1rem;
+  height: 1rem;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+#nd-sidebar [class*="before:bg-fd-border"] {
+  --tw-border-opacity: 0.4;
+}
+
+#nd-toc a {
+  font-size: 0.8125rem;
+  line-height: 1.375;
+}
+
+#nd-toc #toc-title {
+  font-size: 0.75rem;
+  color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+}
+
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+
+@custom-variant data-closed (
+  &:where([data-state="closed"], [data-closed]:not([data-closed="false"]))
+);

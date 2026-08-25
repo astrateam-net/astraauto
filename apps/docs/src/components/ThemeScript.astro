@@ -1,0 +1,40 @@
+---
+---
+
+<script is:inline>
+(() => {
+  const read = () => {
+    try {
+      const stored = localStorage.getItem('theme');
+      return stored === 'light' || stored === 'dark' ? stored : 'dark';
+    } catch {
+      return 'dark';
+    }
+  };
+
+  const apply = (theme) => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.style.colorScheme = theme;
+  };
+
+  apply(read());
+  document.addEventListener('astro:after-swap', () => apply(read()));
+})();
+</script>
+
+<script>
+  import { theme, toggleTheme } from '@/lib/theme/store';
+
+  const bind = () => {
+    for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+      button.addEventListener('click', () => toggleTheme());
+    }
+  };
+
+  theme.subscribe((value: 'light' | 'dark') => {
+    document.documentElement.classList.toggle('dark', value === 'dark');
+    document.documentElement.style.colorScheme = value;
+  });
+
+  document.addEventListener('astro:page-load', bind);
+</script>

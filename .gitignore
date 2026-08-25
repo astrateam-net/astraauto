@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+apps/docs/node_modules/
+
+# Misc
+.worktrees/
+.rumdl_cache/
+
+# Upstream reference checkouts (local only, not for commit)
+/.upstream/
+
+# Project-level MCP servers (local only, not for commit)
+/.mcp.json
+
+# Agent tooling (local only, not for commit)
+/.claude/
+/.agents/
